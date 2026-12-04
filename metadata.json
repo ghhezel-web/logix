@@ -1,0 +1,5 @@
+{
+  "name": "Logix Scientific Calculator",
+  "description": "A modern, scientific and graphing calculator web app built with React, TypeScript, and Tailwind CSS. It features a full suite of scientific functions, memory operations, and an interactive graphing panel for visualizing mathematical functions.",
+  "requestFramePermissions": []
+}

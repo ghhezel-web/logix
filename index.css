@@ -1,0 +1,458 @@
+@keyframes progressIndeterminate {
+  0% {
+    width: 0%;
+    margin-left: 0%;
+  }
+  50% {
+    width: 65%;
+    margin-left: 20%;
+  }
+  100% {
+    width: 100%;
+    margin-left: 0%;
+  }
+}
+
+.animate-splash-progress {
+  animation: progressIndeterminate 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+.animate-scaleUp {
+  animation: scaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 4 Themes CSS Tokens & Scrollbar Variables */
+:root,
+.theme-default {
+  --theme-accent: #f97316;
+  --theme-accent-hover: #ea580c;
+  --theme-scrollbar-track: transparent;
+  --theme-scrollbar-thumb: rgba(249, 115, 22, 0.4);
+  --theme-scrollbar-thumb-hover: #f97316;
+  --theme-scrollbar-thumb-active: #ea580c;
+}
+
+.dark.theme-default,
+.dark .theme-default,
+html.dark.theme-default,
+html.dark .theme-default {
+  --theme-scrollbar-thumb: rgba(249, 115, 22, 0.5);
+  --theme-scrollbar-thumb-hover: #fb923c;
+  --theme-scrollbar-thumb-active: #f97316;
+}
+
+.theme-violet {
+  --theme-accent: #9333ea;
+  --theme-accent-hover: #7e22ce;
+  --theme-scrollbar-track: transparent;
+  --theme-scrollbar-thumb: rgba(147, 51, 234, 0.4);
+  --theme-scrollbar-thumb-hover: #9333ea;
+  --theme-scrollbar-thumb-active: #7e22ce;
+}
+
+.dark.theme-violet,
+.dark .theme-violet,
+html.dark.theme-violet,
+html.dark .theme-violet {
+  --theme-accent: #a855f7;
+  --theme-accent-hover: #c084fc;
+  --theme-scrollbar-thumb: rgba(168, 85, 247, 0.5);
+  --theme-scrollbar-thumb-hover: #c084fc;
+  --theme-scrollbar-thumb-active: #a855f7;
+}
+
+.theme-monochrome {
+  --theme-accent: #171717;
+  --theme-accent-hover: #000000;
+  --theme-scrollbar-track: transparent;
+  --theme-scrollbar-thumb: rgba(23, 23, 23, 0.35);
+  --theme-scrollbar-thumb-hover: #171717;
+  --theme-scrollbar-thumb-active: #000000;
+}
+
+.dark.theme-monochrome,
+.dark .theme-monochrome,
+html.dark.theme-monochrome,
+html.dark .theme-monochrome {
+  --theme-accent: #f4f4f5;
+  --theme-accent-hover: #ffffff;
+  --theme-scrollbar-track: transparent;
+  --theme-scrollbar-thumb: rgba(244, 244, 245, 0.4);
+  --theme-scrollbar-thumb-hover: #ffffff;
+  --theme-scrollbar-thumb-active: #e4e4e7;
+}
+
+.theme-pink {
+  --theme-accent: #ec4899;
+  --theme-accent-hover: #db2777;
+  --theme-scrollbar-track: transparent;
+  --theme-scrollbar-thumb: rgba(236, 72, 153, 0.4);
+  --theme-scrollbar-thumb-hover: #ec4899;
+  --theme-scrollbar-thumb-active: #db2777;
+}
+
+.dark.theme-pink,
+.dark .theme-pink,
+html.dark.theme-pink,
+html.dark .theme-pink {
+  --theme-accent: #f472b6;
+  --theme-accent-hover: #ec4899;
+  --theme-scrollbar-thumb: rgba(244, 114, 182, 0.5);
+  --theme-scrollbar-thumb-hover: #f472b6;
+  --theme-scrollbar-thumb-active: #ec4899;
+}
+
+/* App-wide Restyled Scrollbar (Chrome, Brave, Edge, Safari, Firefox) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--theme-scrollbar-thumb) var(--theme-scrollbar-track);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--theme-scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--theme-scrollbar-thumb);
+  border-radius: 9999px;
+  transition: background-color 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--theme-scrollbar-thumb-hover, var(--theme-accent));
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--theme-scrollbar-thumb-active, var(--theme-accent-hover));
+}
+
+/* Utility to completely hide scrollbar while keeping mouse wheel and touch scrolling active */
+.no-scrollbar {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.duration-250 {
+  transition-duration: 250ms !important;
+}
+
+/* ============================================================
+   3D KEYPAD BUTTON SYSTEM
+   ============================================================ */
+
+/* --- Key surface tokens per theme ---- */
+
+/* DEFAULT theme – dark */
+:root,
+.theme-default {
+  --key-number-surface: #475569;
+  --key-function-surface: #475569;
+  --key-accent-surface: #f97316;
+  --key-number-text: #f1f5f9;
+  --key-function-text: #cbd5e1;
+  --key-memory-text: #fb923c;
+  --key-accent-text: #ffffff;
+}
+
+.dark.theme-default,
+.dark .theme-default,
+html.dark.theme-default,
+html.dark .theme-default {
+  --key-number-surface: #334155;
+  --key-function-surface: #3b4a5e;
+  --key-accent-surface: #f97316;
+  --key-number-text: #f1f5f9;
+  --key-function-text: #cbd5e1;
+  --key-memory-text: #fb923c;
+  --key-accent-text: #ffffff;
+}
+
+/* Light mode overrides for default */
+html:not(.dark).theme-default,
+html:not(.dark) .theme-default {
+  --key-number-surface: #e2e8f0;
+  --key-function-surface: #cbd5e1;
+  --key-accent-surface: #f97316;
+  --key-number-text: #1e293b;
+  --key-function-text: #475569;
+  --key-memory-text: #ea580c;
+  --key-accent-text: #ffffff;
+}
+
+/* VIOLET theme */
+.theme-violet {
+  --key-number-surface: #26183e;
+  --key-function-surface: #1f1334;
+  --key-accent-surface: #9333ea;
+  --key-number-text: #e9d5ff;
+  --key-function-text: #c4b5fd;
+  --key-memory-text: #a78bfa;
+  --key-accent-text: #ffffff;
+}
+
+html:not(.dark).theme-violet,
+html:not(.dark) .theme-violet {
+  --key-number-surface: #ede9fe;
+  --key-function-surface: #ddd6fe;
+  --key-accent-surface: #9333ea;
+  --key-number-text: #3b0764;
+  --key-function-text: #6b21a8;
+  --key-memory-text: #7c3aed;
+  --key-accent-text: #ffffff;
+}
+
+.dark.theme-violet,
+.dark .theme-violet,
+html.dark.theme-violet,
+html.dark .theme-violet {
+  --key-number-surface: #26183e;
+  --key-function-surface: #1f1334;
+  --key-accent-surface: #a855f7;
+  --key-number-text: #e9d5ff;
+  --key-function-text: #c4b5fd;
+  --key-memory-text: #a78bfa;
+  --key-accent-text: #ffffff;
+}
+
+/* MONOCHROME theme */
+.theme-monochrome {
+  --key-number-surface: #404040;
+  --key-function-surface: #525252;
+  --key-accent-surface: #171717;
+  --key-number-text: #ffffff;
+  --key-function-text: #d4d4d4;
+  --key-memory-text: #ffffff;
+  --key-accent-text: #ffffff;
+}
+
+html:not(.dark).theme-monochrome,
+html:not(.dark) .theme-monochrome {
+  --key-number-surface: #e5e5e5;
+  --key-function-surface: #d4d4d4;
+  --key-accent-surface: #171717;
+  --key-number-text: #0a0a0a;
+  --key-function-text: #404040;
+  --key-memory-text: #0a0a0a;
+  --key-accent-text: #ffffff;
+}
+
+.dark.theme-monochrome,
+.dark .theme-monochrome,
+html.dark.theme-monochrome,
+html.dark .theme-monochrome {
+  --key-number-surface: #404040;
+  --key-function-surface: #525252;
+  --key-accent-surface: #e5e5e5;
+  --key-number-text: #ffffff;
+  --key-function-text: #d4d4d4;
+  --key-memory-text: #ffffff;
+  --key-accent-text: #0a0a0a;
+}
+
+/* PINK theme */
+.theme-pink {
+  --key-number-surface: #321327;
+  --key-function-surface: #260e1d;
+  --key-accent-surface: #ec4899;
+  --key-number-text: #fce7f3;
+  --key-function-text: #f9a8d4;
+  --key-memory-text: #f472b6;
+  --key-accent-text: #ffffff;
+}
+
+html:not(.dark).theme-pink,
+html:not(.dark) .theme-pink {
+  --key-number-surface: #fce7f3;
+  --key-function-surface: #fbcfe8;
+  --key-accent-surface: #ec4899;
+  --key-number-text: #500724;
+  --key-function-text: #9d174d;
+  --key-memory-text: #be185d;
+  --key-accent-text: #ffffff;
+}
+
+.dark.theme-pink,
+.dark .theme-pink,
+html.dark.theme-pink,
+html.dark .theme-pink {
+  --key-number-surface: #321327;
+  --key-function-surface: #260e1d;
+  --key-accent-surface: #f472b6;
+  --key-number-text: #fce7f3;
+  --key-function-text: #f9a8d4;
+  --key-memory-text: #f472b6;
+  --key-accent-text: #ffffff;
+}
+
+/* --- 3D Key Base Class ---- */
+.key-3d {
+  --key-depth: 4px;
+  --key-edge: color-mix(in srgb, var(--key-surface) 78%, black);
+  --key-highlight: color-mix(in srgb, var(--key-surface) 88%, white);
+  --key-face-top: color-mix(in srgb, var(--key-surface) 94%, white);
+  --key-face-bottom: var(--key-surface);
+  --key-shadow-color: rgba(0, 0, 0, 0.25);
+
+  position: relative;
+  background: linear-gradient(to bottom, var(--key-face-top), var(--key-face-bottom));
+  box-shadow:
+    /* Top rim highlight (inner) */
+    inset 0 1px 0 0 var(--key-highlight),
+    /* Bottom bevel (inner) */
+    inset 0 -2px 0 0 color-mix(in srgb, var(--key-surface) 85%, black),
+    /* Side edge (thickness) – hard, no blur */
+    0 var(--key-depth) 0 0 var(--key-edge),
+    /* Ambient shadow */
+    0 calc(var(--key-depth) + 4px) calc(var(--key-depth) + 6px) 0 var(--key-shadow-color);
+  transform: translateY(0);
+  transition: transform 140ms ease-out,
+              box-shadow 140ms ease-out,
+              background 250ms ease;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+  border: none !important;
+}
+
+/* Light mode: softer shadows */
+html:not(.dark) .key-3d {
+  --key-shadow-color: rgba(0, 0, 0, 0.12);
+  --key-edge: color-mix(in srgb, var(--key-surface) 82%, black);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+/* Large buttons mode: bigger depth */
+.key-3d.key-large {
+  --key-depth: 5px;
+}
+
+/* --- Hover State (pointer only) --- */
+@media (hover: hover) {
+  .key-3d:not(:disabled):hover {
+    transform: translateY(-1px);
+    background: linear-gradient(to bottom,
+      color-mix(in srgb, var(--key-face-top) 96%, white),
+      color-mix(in srgb, var(--key-face-bottom) 96%, white)
+    );
+    box-shadow:
+      inset 0 1px 0 0 var(--key-highlight),
+      inset 0 -2px 0 0 color-mix(in srgb, var(--key-surface) 85%, black),
+      0 calc(var(--key-depth) + 1px) 0 0 var(--key-edge),
+      0 calc(var(--key-depth) + 5px) calc(var(--key-depth) + 8px) 0 var(--key-shadow-color);
+  }
+}
+
+/* --- Pressed State --- */
+.key-3d:not(:disabled):active,
+.key-3d:not(:disabled).is-pressed {
+  transform: translateY(var(--key-depth));
+  background: linear-gradient(to bottom,
+    color-mix(in srgb, var(--key-face-bottom) 92%, black),
+    color-mix(in srgb, var(--key-face-bottom) 94%, black)
+  );
+  box-shadow:
+    inset 0 1px 0 0 transparent,
+    inset 0 -1px 0 0 color-mix(in srgb, var(--key-surface) 85%, black),
+    0 0 0 0 var(--key-edge),
+    0 1px 2px 0 var(--key-shadow-color);
+  transition: transform 80ms ease-out,
+              box-shadow 80ms ease-out,
+              background 80ms ease-out;
+}
+
+/* --- Disabled State --- */
+.key-3d:disabled,
+.key-3d.key-disabled {
+  background: var(--key-surface) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  opacity: 0.45;
+  cursor: not-allowed;
+  text-shadow: none;
+  filter: grayscale(0.3);
+}
+
+/* --- Focus-visible ring --- */
+.key-3d:focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 2px;
+}
+
+/* --- Reduced motion --- */
+@media (prefers-reduced-motion: reduce) {
+  .key-3d {
+    transition: none !important;
+  }
+  .key-3d:not(:disabled):hover {
+    transform: none !important;
+  }
+  .key-3d:not(:disabled):active,
+  .key-3d:not(:disabled).is-pressed {
+    transform: none !important;
+    background: color-mix(in srgb, var(--key-surface) 92%, black) !important;
+    box-shadow:
+      inset 0 1px 0 0 var(--key-highlight),
+      inset 0 -2px 0 0 color-mix(in srgb, var(--key-surface) 85%, black),
+      0 var(--key-depth) 0 0 var(--key-edge),
+      0 calc(var(--key-depth) + 4px) calc(var(--key-depth) + 6px) 0 var(--key-shadow-color) !important;
+  }
+}
+
+/* --- Key group surface assignments --- */
+.key-3d-number {
+  --key-surface: var(--key-number-surface);
+  color: var(--key-number-text);
+}
+
+.key-3d-function {
+  --key-surface: var(--key-function-surface);
+  color: var(--key-function-text);
+}
+
+.key-3d-memory {
+  --key-surface: var(--key-function-surface);
+  color: var(--key-memory-text);
+}
+
+.key-3d-operator {
+  --key-surface: var(--key-number-surface);
+  color: var(--key-number-text);
+}
+
+.key-3d-accent {
+  --key-surface: var(--key-accent-surface);
+  color: var(--key-accent-text);
+}
